@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 
 import cl.digitalfix.bff.dto.response.ServicioCatalogoResponse;
 import cl.digitalfix.bff.dto.response.RepuestoCatalogoResponse;
+import cl.digitalfix.bff.dto.response.TecnicoCatalogoResponse;
 import cl.digitalfix.bff.service.CatalogoService;
 import cl.digitalfix.bff.dto.request.ServicioCatalogoRequest;
 import cl.digitalfix.bff.dto.request.RepuestoCatalogoRequest;
@@ -24,6 +25,11 @@ public class CatalogoController {
     @GetMapping("/services")
     public List<ServicioCatalogoResponse> catalogo(@AuthenticationPrincipal Jwt jwt) {
         return servicio.listarServicios(jwt);
+    }
+
+    @GetMapping("/technicians")
+    public List<TecnicoCatalogoResponse> tecnicos(@AuthenticationPrincipal Jwt jwt) {
+        return servicio.listarTecnicos(jwt);
     }
 
     @GetMapping("/spare-parts")

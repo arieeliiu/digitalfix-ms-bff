@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import cl.digitalfix.bff.client.CatalogoClient;
 import cl.digitalfix.bff.dto.response.ServicioCatalogoResponse;
 import cl.digitalfix.bff.dto.response.RepuestoCatalogoResponse;
+import cl.digitalfix.bff.dto.response.TecnicoCatalogoResponse;
 import cl.digitalfix.bff.dto.request.ServicioCatalogoRequest;
 import cl.digitalfix.bff.dto.request.RepuestoCatalogoRequest;
 
@@ -24,6 +25,14 @@ public class CatalogoService {
         var resultado = cliente.listar(jwt);
         if (resultado == null) {
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Catálogo sin respuesta");
+        }
+        return resultado;
+    }
+
+    public List<TecnicoCatalogoResponse> listarTecnicos(Jwt jwt) {
+        var resultado = cliente.listarTecnicos(jwt);
+        if (resultado == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Lista de técnicos sin respuesta");
         }
         return resultado;
     }

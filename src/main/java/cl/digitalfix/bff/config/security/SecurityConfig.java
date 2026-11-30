@@ -33,7 +33,7 @@ public class SecurityConfig {
                     .access(allOf(hasAuthority("SCOPE_access_as_user"), hasAnyRole("Admin", "Auditor")))
                 .requestMatchers(HttpMethod.GET, "/api/catalog/services")
                     .access(allOf(hasAuthority("SCOPE_access_as_user"), hasAnyRole("Admin", "Operador", "Cliente")))
-                .requestMatchers(HttpMethod.GET, "/api/catalog/spare-parts")
+                .requestMatchers(HttpMethod.GET, "/api/catalog/spare-parts", "/api/catalog/technicians")
                     .access(allOf(hasAuthority("SCOPE_access_as_user"), hasAnyRole("Admin", "Operador")))
                 .requestMatchers(HttpMethod.POST, "/api/catalog/services", "/api/catalog/spare-parts")
                     .access(allOf(hasAuthority("SCOPE_access_as_user"), hasAnyRole("Admin")))

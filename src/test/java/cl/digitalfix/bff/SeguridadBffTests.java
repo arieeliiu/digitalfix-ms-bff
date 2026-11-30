@@ -192,6 +192,26 @@ class SeguridadBffTests {
     }
 
     @ParameterizedTest
+    @ValueSource(strings = {"Admin", "Operador"})
+    void listaTecnicosConCorreoYReenviaBearer(String rol) throws Exception {
+        String token = crearToken(rol);
+        cliente.perform(get("/api/catalog/technicians").header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value("tecnico-01"))
+                .andExpect(jsonPath("$[0].nombre").value("Técnico demo 01"))
+                .andExpect(jsonPath("$[0].email").value("tecnico01@example.test"));
+        assertEquals("Bearer " + token, TOKEN_INTERNO.get());
+    }
+
+    @ParameterizedTest
+    @CsvSource({"Cliente,403", "sin_scope,403", "sin_rol,403", "sin_token,401"})
+    void listaTecnicosRequierePermisoDeGestion(String caso, int codigo) throws Exception {
+        var solicitud = get("/api/catalog/technicians");
+        if (!caso.equals("sin_token")) solicitud.header("Authorization", "Bearer " + crearToken(caso));
+        cliente.perform(solicitud).andExpect(status().is(codigo));
+    }
+
+    @ParameterizedTest
     @CsvSource({"Cliente,403", "sin_scope,403", "sin_rol,403", "sin_token,401"})
     void rechazaRepuestosSinPermisosAntesDeConsultarCatalogo(String caso, int estado) throws Exception {
         int antes = CONSULTAS_REPUESTOS.get();
@@ -706,6 +726,8 @@ class SeguridadBffTests {
                     respuesta = status >= 400 ? "{}" : CUERPO_INTERNO.get();
                 } else if (ruta.equals("/api/catalog/services")) {
                     respuesta = "[{\"id\":1,\"nombre\":\"Mantención\",\"descripcion\":\"Revisión\",\"tarifa\":25000}]";
+                } else if (ruta.equals("/api/catalog/technicians")) {
+                    respuesta = "[{\"id\":\"tecnico-01\",\"nombre\":\"Técnico demo 01\",\"email\":\"tecnico01@example.test\"}]";
                 } else if (ruta.equals("/api/catalog/spare-parts")) {
                     CONSULTAS_REPUESTOS.incrementAndGet();
                     status = ESTADO_REPUESTOS.get();

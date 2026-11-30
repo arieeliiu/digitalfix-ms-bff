@@ -10,6 +10,7 @@ import org.springframework.web.client.RestClient;
 
 import cl.digitalfix.bff.dto.response.ServicioCatalogoResponse;
 import cl.digitalfix.bff.dto.response.RepuestoCatalogoResponse;
+import cl.digitalfix.bff.dto.response.TecnicoCatalogoResponse;
 import cl.digitalfix.bff.dto.request.ServicioCatalogoRequest;
 import cl.digitalfix.bff.dto.request.RepuestoCatalogoRequest;
 
@@ -25,6 +26,12 @@ public class CatalogoClient {
         return cliente.get().uri("/api/catalog/services")
                 .headers(h -> h.setBearerAuth(jwt.getTokenValue()))
                 .retrieve().body(new ParameterizedTypeReference<List<ServicioCatalogoResponse>>() {});
+    }
+
+    public List<TecnicoCatalogoResponse> listarTecnicos(Jwt jwt) {
+        return cliente.get().uri("/api/catalog/technicians")
+                .headers(h -> h.setBearerAuth(jwt.getTokenValue()))
+                .retrieve().body(new ParameterizedTypeReference<List<TecnicoCatalogoResponse>>() {});
     }
 
     public List<RepuestoCatalogoResponse> listarRepuestos(Jwt jwt) {
